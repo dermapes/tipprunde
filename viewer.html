@@ -9,8 +9,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0F1417" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0F1417;
@@ -111,7 +109,7 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 8px 12px;
-      font-family: 'Space Mono', monospace;
+      font-family: monospace;
       font-size: 14px;
     }
 
@@ -152,7 +150,7 @@
     }
 
     .rank-badge {
-      font-family: 'Space Mono', monospace;
+      font-family: monospace;
       font-size: 11px;
       color: var(--muted);
       background: var(--bg-elevated);
@@ -206,7 +204,7 @@
     }
 
     .score-disp {
-      font-family: 'Space Mono', monospace;
+      font-family: monospace;
       font-size: 20px;
       font-weight: 700;
     }
@@ -277,7 +275,7 @@
     }
 
     .summary-item .val {
-      font-family: 'Space Mono', monospace;
+      font-family: monospace;
       font-weight: 700;
       font-size: 16px;
       margin-top: 2px;
@@ -333,7 +331,7 @@
     }
 
     table.season td.total {
-      font-family: 'Space Mono', monospace;
+      font-family: monospace;
       font-weight: 700;
       background: var(--card);
     }
@@ -356,153 +354,72 @@
       font-size: 14px;
     }
 
-    .status-line {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 14px;
+
+    .beer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1;
+      padding: 2px 7px 2px 3px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: help;
+      font-family: monospace;
+      font-size: 11px;
+      font-weight: 700;
     }
-    .chart-box {
-      position: relative;
+    .beer-badge svg { width: 26px; height: 26px; display: block; }
+    .beer-badge.got { background: var(--win-soft); border: 1px solid var(--win); color: var(--win); }
+    .beer-badge.sent { background: var(--loss-soft); border: 1px solid var(--loss); color: var(--loss); }
+    .beer-badge.crown { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); }
+    .beer-badge.nocount { padding-right: 3px; }
+    .beer-badge.live { border-style: dashed; animation: beerpulse 1.8s ease-in-out infinite; }
+    @keyframes beerpulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+    .live-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px dashed var(--accent-soft);
+      border-radius: 6px;
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+    .name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .beer-box {
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
     }
-
-    .chart-box h3 {
-      margin: 0 0 4px;
+    .beer-box b { color: var(--text); }
+    .beer-box .beer-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .section-title {
+      margin: 26px 0 10px;
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
+      font-weight: 600;
     }
 
-    .chart-box .chart-hint {
+    .status-line {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 11px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .legend-item.off {
-      opacity: 0.35;
-    }
-
-    .legend-item .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .legend-item .lv {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .chart-tip {
-      position: absolute;
-      display: none;
-      pointer-events: none;
-      z-index: 5;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 12px;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-    }
-
-    .chart-tip .tn {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.03em;
-    }
-
-    .chart-tip .ts {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .chart-tip .tv {
-      font-family: 'Space Mono', monospace;
-      font-weight: 700;
-      font-size: 14px;
-      margin-top: 2px;
-    }
-    .live-badge {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--loss);
-      background: var(--loss-soft);
-      border: 1px solid var(--loss);
-      border-radius: 6px;
-      padding: 3px 7px;
-      animation: livepulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes livepulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
-    }
-
-    .result-live {
-      outline: 1px dashed var(--accent);
-      outline-offset: -1px;
-    }
-
-    .live-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
-      margin: -8px 0 16px 2px;
-      flex-wrap: wrap;
-    }
-
-    .live-bar .live-on { color: var(--loss); font-weight: 600; }
-    .live-bar .live-err { color: var(--loss); }
-
-    .live-bar button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-family: inherit;
-      cursor: pointer;
+      margin-bottom: 14px;
     }
   </style>
 </head>
@@ -520,8 +437,8 @@
       btts: 'Beide treffen',
       hc: 'Handicap',
       htft: 'HZ/Endstand',
-      wuo: 'Wer gewinnt & Ü/U',
-      free: 'Freitext'
+      free: 'Freitext',
+      wuo: 'Wer gewinnt & Ü/U'
     };
     const SEASON_BET_TYPES = {
       meister: 'Deutscher Meister',
@@ -549,6 +466,7 @@
         Object.keys(attrs).forEach(key => {
           if (attrs[key] === null || attrs[key] === undefined) return;
           if (key === 'class') e.className = attrs[key];
+          else if (key === 'html') e.innerHTML = attrs[key];
           else if (key.startsWith('on')) e.addEventListener(key.slice(2), attrs[key]);
           else e.setAttribute(key, attrs[key]);
         });
@@ -563,28 +481,28 @@
     function computeResult(game) {
       const b = game.bet || {};
       const s = game.score || {};
+      const empty = v => v === null || v === undefined || v === '';
 
-      if (b.voided) return 'void';
+      if (b.voided === true) return 'voided';
       if (b.type === 'free') return b.manualResult || null;
-      if (s.home === null || s.away === null || s.home === undefined || s.away === undefined || s.home === '' || s.away === '') return null;
+      if (empty(s.home) || empty(s.away)) return null;
 
       const h = Number(s.home);
       const a = Number(s.away);
       if (!b.type || !b.selection) return null;
+      const outcome = h > a ? 'Heim' : (h < a ? 'Auswärts' : 'Unentschieden');
 
       if (b.type === '1x2') {
-        const out = h > a ? 'Heim' : (h < a ? 'Auswärts' : 'Unentschieden');
-        return b.selection === out ? 'win' : 'loss';
+        return b.selection === outcome ? 'win' : 'loss';
       }
 
       if (b.type === 'dc') {
-        const out = h > a ? 'Heim' : (h < a ? 'Auswärts' : 'Unentschieden');
         const map = {
           '1X': ['Heim', 'Unentschieden'],
           '12': ['Heim', 'Auswärts'],
           'X2': ['Unentschieden', 'Auswärts']
         };
-        return (map[b.selection] || []).includes(out) ? 'win' : 'loss';
+        return (map[b.selection] || []).includes(outcome) ? 'win' : 'loss';
       }
 
       if (b.type === 'ou') {
@@ -603,29 +521,29 @@
 
       if (b.type === 'hc') {
         const val = Number(b.hcValue);
-        let adjH = h, adjA = a;
-        if (b.hcTeam === 'Auswärts') adjA += val; else adjH += val; // bei "Unentschieden" gilt das Handicap für Heim
+        let adjH = h;
+        let adjA = a;
+        if (b.hcTeam === 'Auswärts') adjA += val; else adjH += val;
         const out = adjH > adjA ? 'Heim' : (adjH < adjA ? 'Auswärts' : 'Unentschieden');
         return out === b.hcTeam ? 'win' : 'loss';
       }
 
       if (b.type === 'htft') {
-        if (s.htHome === null || s.htAway === null || s.htHome === undefined || s.htAway === undefined || s.htHome === '' || s.htAway === '') return null;
-        const hh = Number(s.htHome), ha = Number(s.htAway);
+        if (empty(s.htHome) || empty(s.htAway)) return null;
+        const hh = Number(s.htHome);
+        const ha = Number(s.htAway);
         const htOut = hh > ha ? 'Heim' : (hh < ha ? 'Auswärts' : 'X');
         const ftOut = h > a ? 'Heim' : (h < a ? 'Auswärts' : 'X');
         return b.selection === (htOut + '/' + ftOut) ? 'win' : 'loss';
       }
 
       if (b.type === 'wuo') {
-        const out = h > a ? 'Heim' : (h < a ? 'Auswärts' : 'Unentschieden');
         const total = h + a;
         const line = Number(b.line);
         if (total === line) return null;
         if (!b.ouSelection) return null;
         const totalWin = b.ouSelection === 'Über' ? total > line : total < line;
-        const outcomeWin = b.selection === out;
-        return (outcomeWin && totalWin) ? 'win' : 'loss';
+        return (b.selection === outcome && totalWin) ? 'win' : 'loss';
       }
 
       return null;
@@ -633,7 +551,7 @@
 
     function gameProfit(game) {
       const result = computeResult(game);
-      if (result === 'void') return 0;
+      if (result === 'voided') return 0;
       if (result === 'win') {
         const q = Number(game.bet.quote);
         if (!q) return null;
@@ -646,19 +564,16 @@
     function matchdayTotals(matchday) {
       const totals = {};
       BASE_ORDER.forEach(player => totals[player] = 0);
-      let allDone = true;
       matchday.games.forEach(game => {
         const profit = gameProfit(game);
-        if (profit === null) allDone = false;
-        else totals[game.player] += profit;
-        if (game.liveState === 'live') allDone = false;
+        if (profit !== null) totals[game.player] += profit;
       });
-      return { totals, allDone };
+      return totals;
     }
 
     function seasonBetProfit(bet) {
       if (!bet) return null;
-      if (bet.voided) return 0;
+      if (bet.voided === true) return 0;
       if (!bet.manualResult) return null;
       if (bet.manualResult === 'win') {
         const q = Number(bet.quote);
@@ -675,7 +590,7 @@
       BASE_ORDER.forEach(player => totals[player] = 0);
 
       state.matchdays.forEach(matchday => {
-        const current = matchdayTotals(matchday).totals;
+        const current = matchdayTotals(matchday);
         perMd.push(current);
         BASE_ORDER.forEach(player => totals[player] += current[player]);
       });
@@ -689,19 +604,188 @@
       return { totals, perMd, sb };
     }
 
+    // ---------- Biertaube ----------
+    // Jeden dritten Spieltag (1, 4, 7, ...): höchste gewonnene Quote bekommt ein Bier
+    // vom Spieler mit der niedrigsten Quote unter den verlorenen Wetten.
+    // Zählt auch die (kostenlose) Bonuswette #1 als "verlorene Wette"? true = ja, false = nein
+    const BEER_INCLUDE_BONUS_LOSS = true;
+
+    // Eigene Icons (SVG): glücklicher Bier-Empfänger und trauriger Tauben-Absender
+    const ICON_BEER_GOT = '<svg viewBox="0 0 32 32" aria-hidden="true">'
+      + '<path d="M23.5 12.5h2.6a3.4 3.4 0 0 1 3.4 3.4v3.2a3.4 3.4 0 0 1-3.4 3.4h-2.6" fill="none" stroke="#E8E1D0" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<rect x="5.5" y="10" width="18" height="19" rx="3.2" fill="#FFB238"/>'
+      + '<rect x="8" y="12" width="2.4" height="14" rx="1.2" fill="#FFD27A" opacity=".8"/>'
+      + '<circle cx="9" cy="9.5" r="3.5" fill="#FFF6E0"/><circle cx="14.5" cy="7.5" r="4" fill="#FFF6E0"/><circle cx="20" cy="9.5" r="3.5" fill="#FFF6E0"/>'
+      + '<path d="M9.6 18q1.7-2.4 3.4 0M16 18q1.7-2.4 3.4 0" stroke="#3a2600" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      + '<path d="M10 21.6q4.5 5 9 0z" fill="#3a2600"/><path d="M12.2 23.6q2.3 1.4 4.6 0" stroke="#E4572E" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+      + '<circle cx="8.3" cy="21.2" r="1.5" fill="#FF7A59" opacity=".75"/><circle cx="20.7" cy="21.2" r="1.5" fill="#FF7A59" opacity=".75"/>'
+      + '<path d="M2.5 14l-1.8-1M3 18.5l-2 .3M3 9.5l-1.2-1.7" stroke="#3FA35A" stroke-width="1.3" stroke-linecap="round"/>'
+      + '<path d="M28 2.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#FFB238"/>'
+      + '</svg>';
+
+    const ICON_BEER_SENT = '<svg viewBox="0 0 32 32" aria-hidden="true">'
+      + '<path d="M5 20.5L1.5 24l5.3-.6 1.5-2z" fill="#7C8A94"/>'
+      + '<ellipse cx="15" cy="19" rx="10" ry="7.2" fill="#9AA7B0"/>'
+      + '<path d="M9 17.5q5.5-4.2 11 .2-1.5 6.2-6 6.2-3.6 0-5-6.4z" fill="#7C8A94"/>'
+      + '<circle cx="23.5" cy="11.5" r="6" fill="#9AA7B0"/>'
+      + '<path d="M19.6 14.6q2.7 2.6 6.8.4-1 3-3.6 3.2-2.4-.4-3.2-3.6z" fill="#B7C3CB"/>'
+      + '<path d="M29 10.8l3 1.7-3 1.8z" fill="#FFB238"/>'
+      + '<circle cx="25.3" cy="10.8" r="2.1" fill="#fff"/><circle cx="25.6" cy="11.6" r="1" fill="#222"/>'
+      + '<path d="M22.9 8.3q2.6-2.4 5 .2l-.6 1.5q-2.3-1.2-4.4.3z" fill="#9AA7B0" stroke="#5F6E78" stroke-width=".7" stroke-linejoin="round"/>'
+      + '<path d="M22.4 6.6l3.6 1.6" stroke="#4a5760" stroke-width="1.2" stroke-linecap="round" transform="rotate(-30 24 7.5)" opacity="0"/>'
+      + '<path d="M24 5.5l3.8-1.2" stroke="#4a5760" stroke-width="1.2" stroke-linecap="round" opacity="0"/>'
+      + '<path d="M25.2 13.6q1.5 2.2 0 3.4-1.5-1.2 0-3.4z" fill="#5EC8F2"/>'
+      + '<path d="M11.5 25.5v2.2M16 25.7v2.2" stroke="#FFB238" stroke-width="1.5" stroke-linecap="round"/>'
+      + '<rect x="3.2" y="25.2" width="9.5" height="6" rx="1.4" fill="#FFB238"/>'
+      + '<path d="M3.5 25.5q1.5-2.2 3-.4 1.5-2 3 0 1.4-1.6 2.7.4z" fill="#FFF6E0"/>'
+      + '<path d="M12.7 26.7h1.4a1.4 1.4 0 0 1 0 2.8h-1.4" fill="none" stroke="#E8E1D0" stroke-width="1.2"/>'
+      + '</svg>';
+
+    const ICON_CROWN = '<svg viewBox="0 0 32 32" aria-hidden="true">'
+      + '<path d="M4.2 25.5L2.6 9.6l7.6 6.3L16 5.5l5.8 10.4 7.6-6.3-1.6 15.9z" fill="#FFB238" stroke="#C97F0E" stroke-width="1" stroke-linejoin="round"/>'
+      + '<path d="M7 24l-1-10 4.2 3.6" fill="none" stroke="#FFD27A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>'
+      + '<rect x="4" y="24" width="24" height="5" rx="2" fill="#E89A1C"/>'
+      + '<circle cx="9" cy="26.5" r="1.1" fill="#FFF6E0"/><circle cx="16" cy="26.5" r="1.1" fill="#E4572E"/><circle cx="23" cy="26.5" r="1.1" fill="#FFF6E0"/>'
+      + '<circle cx="2.6" cy="8.4" r="2.1" fill="#FFF6E0"/><circle cx="16" cy="4.2" r="2.4" fill="#E4572E"/><circle cx="29.4" cy="8.4" r="2.1" fill="#FFF6E0"/>'
+      + '<path d="M10.8 19.4q1.5-2.2 3 0M18.2 19.4q1.5-2.2 3 0" stroke="#3a2600" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      + '<path d="M12.6 21.2q3.4 3.6 6.8 0z" fill="#3a2600"/>'
+      + '<circle cx="9.8" cy="21.6" r="1.4" fill="#FF7A59" opacity=".75"/><circle cx="22.2" cy="21.6" r="1.4" fill="#FF7A59" opacity=".75"/>'
+      + '<path d="M26 1.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="#FFF6E0"/>'
+      + '</svg>';
+
+    // Spieltagssieger: höchste Tagessumme (bei Gleichstand der erste in der Grundreihenfolge –
+    // dieselbe Regel wie in der Eingabemaske für die Bonuswette am nächsten Spieltag).
+    // final = false: vorläufiger Live-Stand auf Basis der bereits entschiedenen Wetten.
+    function matchdayWinner(matchday) {
+      let allDone = true;
+      let anyDecided = false;
+      matchday.games.forEach(game => {
+        if (gameProfit(game) === null) allDone = false;
+        else anyDecided = true;
+      });
+      if (!anyDecided) return null;
+      const totals = matchdayTotals(matchday);
+      let winner = BASE_ORDER[0];
+      let best = -Infinity;
+      BASE_ORDER.forEach(player => {
+        if (totals[player] > best) { best = totals[player]; winner = player; }
+      });
+      return { nr: matchday.nr, player: winner, total: best, final: allDone };
+    }
+
+    function crownStats() {
+      const wins = {};
+      BASE_ORDER.forEach(p => { wins[p] = 0; });
+      state.matchdays.forEach(md => {
+        const w = matchdayWinner(md);
+        if (w && w.final) wins[w.player] += 1;
+      });
+      return wins;
+    }
+
+    function isBeerMatchday(matchday) {
+      return matchday.nr % 3 === 1;
+    }
+
+    // Liefert { nr, winner, loser, final } oder null.
+    // final = false: vorläufiger Live-Stand auf Basis der bereits entschiedenen Wetten.
+    function beerTaube(matchday) {
+      if (!isBeerMatchday(matchday)) return null;
+      let allDone = true;
+      const wins = [];
+      const losses = [];
+
+      matchday.games.forEach(game => {
+        if (gameProfit(game) === null) allDone = false;
+        const result = computeResult(game);
+        const q = Number(game.bet && game.bet.quote);
+        if (!q) return;
+        const entry = { player: game.player, quote: q, rank: game.rank };
+        if (result === 'win') wins.push(entry);
+        else if (result === 'loss' && (BEER_INCLUDE_BONUS_LOSS || game.rank !== 1)) losses.push(entry);
+      });
+
+      if (!wins.length) return null;
+      const winner = wins.reduce((best, w) => (w.quote > best.quote ? w : best));
+      const candidates = losses.filter(l => l.player !== winner.player);
+      if (!candidates.length) return null;
+      const loser = candidates.reduce((best, l) => (l.quote < best.quote ? l : best));
+      return { nr: matchday.nr, winner, loser, final: allDone };
+    }
+
+    // Saisonzähler: nur endgültig vergebene Biertauben
+    function beerStats() {
+      const received = {};
+      const sent = {};
+      BASE_ORDER.forEach(p => { received[p] = 0; sent[p] = 0; });
+      state.matchdays.forEach(md => {
+        const beer = beerTaube(md);
+        if (!beer || !beer.final) return;
+        received[beer.winner.player] += 1;
+        sent[beer.loser.player] += 1;
+      });
+      return { received, sent };
+    }
+
+    function fmtQuote(q) {
+      return String(q).replace('.', ',');
+    }
+
+    function beerBadge(kind, opts) {
+      opts = opts || {};
+      const count = opts.count;
+      const live = opts.live === true;
+      let title, icon;
+      if (kind === 'crown') {
+        icon = ICON_CROWN;
+        title = 'Spieltagssieger: höchster Gewinn – bekommt die Bonuswette am nächsten Spieltag';
+        if (count) title = 'Spieltagssiege: ' + count;
+        if (live) title = 'Aktueller Stand (vorläufig): führt den Spieltag an';
+      } else {
+        const got = kind === 'got';
+        icon = got ? ICON_BEER_GOT : ICON_BEER_SENT;
+        title = got
+          ? 'Biertaube erhalten: höchste gewonnene Quote – das Bier wird geliefert!'
+          : 'Biertaube geschickt: niedrigste Quote und trotzdem verloren – Bier ausgeben!';
+        if (count) title = (got ? 'Biere erhalten: ' : 'Biere geschickt: ') + count;
+        if (live) title = 'Aktueller Stand (vorläufig): ' + (got ? 'würde ein Bier bekommen' : 'müsste ein Bier schicken');
+      }
+      const cls = 'beer-badge ' + (kind === 'crown' ? 'crown' : (kind === 'got' ? 'got' : 'sent')) + (live ? ' live' : '') + (count ? '' : ' nocount');
+      const kids = [el('span', { html: icon })];
+      if (count) kids.push('×' + count);
+      return el('span', { class: cls, title: title, 'aria-label': title }, kids);
+    }
+
+    function crownBadgeForPlayer(crown, player) {
+      if (!crown || crown.player !== player) return null;
+      return beerBadge('crown', { live: !crown.final });
+    }
+
+    function beerBadgeForGame(beer, game) {
+      if (!beer) return null;
+      const live = !beer.final;
+      if (beer.winner.player === game.player && beer.winner.rank === game.rank) return beerBadge('got', { live });
+      if (beer.loser.player === game.player && beer.loser.rank === game.rank) return beerBadge('sent', { live });
+      return null;
+    }
+
+    function beerBadgeForPlayer(beer, player) {
+      if (!beer) return null;
+      const live = !beer.final;
+      if (beer.winner.player === player) return beerBadge('got', { live });
+      if (beer.loser.player === player) return beerBadge('sent', { live });
+      return null;
+    }
+
     function betDescription(game) {
       const b = game.bet || {};
       if (!b.type) return 'Noch keine Wette eingetragen';
       const label = BET_TYPES[b.type] || b.type;
       if (b.type === 'free') return (b.freitext || '—') + ' · ' + label;
-      if (b.type === 'ou') return label + ' ' + b.line + ' · ' + (b.selection || '—');
-      if (b.type === 'hc') return label + ' · ' + (b.hcTeam || '—') + ' ' + b.hcValue;
-      if (b.type === 'wuo') return label + ' · ' + (b.selection || '—') + ' & ' + (b.ouSelection || '—') + ' ' + b.line;
-      return label + ' · ' + (b.selection || '—');
-    }
-
-    function fmtScoreVal(v) {
-      return (v === null || v === undefined || v === '') ? '–' : String(v);
+      if (b.type === 'ou') return label + ' ' + b.line + ' · ' + b.selection;
+      if (b.type === 'hc') return label + ' ' + b.hcTeam + ' ' + b.hcValue;
+      if (b.type === 'wuo') return label + ' · ' + b.selection + ' & ' + (b.ouSelection || '?') + ' ' + b.line;
+      return label + ' · ' + b.selection;
     }
 
     function renderHeader() {
@@ -720,74 +804,114 @@
       return wrap;
     }
 
-    function renderGame(game) {
+    function renderGame(game, beer, crownEl) {
       const card = el('div', { class: 'game' });
       const head = el('div', { class: 'game-head' }, [
         el('span', { class: 'rank-badge' }, ['#' + game.rank]),
         game.rank === 1 ? el('span', { class: 'rank-badge', style: 'color:var(--accent);border-color:var(--accent-soft);' }, ['Bonus · kostenlos']) : null,
-        game.liveState === 'live' ? el('span', { class: 'live-badge' }, ['● LIVE']) : null,
         el('div', { class: 'teams' }, [
           el('span', {}, [game.home || '?']),
           el('span', { class: 'vs' }, ['–']),
           el('span', {}, [game.away || '?'])
         ]),
-        el('span', { class: 'player-chip' }, [game.player])
+        el('div', { class: 'name-row' }, [
+          el('span', { class: 'player-chip' }, [game.player]),
+          crownEl,
+          beerBadgeForGame(beer, game)
+        ])
       ]);
       card.appendChild(head);
 
       const body = el('div', { class: 'game-body' });
       const left = el('div', {});
       left.appendChild(el('div', { class: 'bet-desc' }, [betDescription(game)]));
-      if (game.bet && game.bet.type && game.bet.quote) {
+      if (game.bet && game.bet.type && game.bet.type !== 'free' && game.bet.quote) {
         left.appendChild(el('div', { class: 'bet-desc' }, ['Quote: ', el('b', {}, [String(game.bet.quote)])]));
       }
       body.appendChild(left);
 
       const score = game.score || {};
-      const scoreBox = el('div', {}, [
-        el('div', { class: 'score-disp' }, [fmtScoreVal(score.home) + ' : ' + fmtScoreVal(score.away)])
-      ]);
-      if (game.bet && game.bet.type === 'htft') {
-        scoreBox.appendChild(el('div', { class: 'bet-desc' }, ['HZ ' + fmtScoreVal(score.htHome) + ' : ' + fmtScoreVal(score.htAway)]));
-      }
-      body.appendChild(scoreBox);
+      body.appendChild(el('div', { class: 'score-disp' }, [
+        ((score.home ?? '–') + ' : ' + (score.away ?? '–'))
+      ]));
 
       const result = computeResult(game);
       const profit = gameProfit(game);
-      const isLive = game.liveState === 'live';
       let pillClass = 'result-pending';
       let label = 'Offen';
 
       if (result === 'win') {
         pillClass = 'result-win';
-        label = (isLive ? 'Aktuell gewonnen · ' : 'Gewonnen · ') + fmtEuro(profit);
+        label = 'Gewonnen · ' + fmtEuro(profit);
       } else if (result === 'loss') {
         pillClass = 'result-loss';
-        label = (isLive ? 'Aktuell verloren · ' : 'Verloren · ') + fmtEuro(profit);
-      } else if (result === 'void') {
+        label = 'Verloren · ' + fmtEuro(profit);
+      } else if (result === 'voided') {
         pillClass = 'result-voided';
-        label = 'Annulliert · ' + fmtEuro(profit);
+        label = 'Storniert · 0,00 €';
       }
 
-      body.appendChild(el('div', { class: 'result-pill ' + pillClass + (isLive ? ' result-live' : '') }, [label]));
+      body.appendChild(el('div', { class: 'result-pill ' + pillClass }, [label]));
       card.appendChild(body);
       return card;
     }
 
-    function renderMatchdaySummary(matchday) {
-      const { totals, allDone } = matchdayTotals(matchday);
+    function renderMatchdaySummary(matchday, beer, crown) {
+      const totals = matchdayTotals(matchday);
       const box = el('div', { class: 'summary' });
-      box.appendChild(el('h3', {}, ['Spieltag ' + matchday.nr + (allDone ? ' · abgeschlossen' : ' · läuft noch')]));
+      box.appendChild(el('h3', {}, ['Spieltag ' + matchday.nr]));
       const grid = el('div', { class: 'summary-grid' });
       BASE_ORDER.forEach(player => {
         const value = totals[player];
         const cls = value > 0 ? 'pos' : (value < 0 ? 'neg' : 'zero');
         grid.appendChild(el('div', { class: 'summary-item' }, [
-          el('div', { class: 'name' }, [player]),
+          el('div', { class: 'name name-row' }, [player, crownBadgeForPlayer(crown, player), beerBadgeForPlayer(beer, player)]),
           el('div', { class: 'val ' + cls }, [fmtEuro(value)])
         ]));
       });
       box.appendChild(grid);
+      return box;
+    }
+
+    function renderCrownBox(matchday, crown) {
+      const box = el('div', { class: 'beer-box' });
+      const title = el('div', { class: 'beer-title' }, ['Spieltagssieger · Spieltag ' + matchday.nr]);
+      if (crown && !crown.final) title.appendChild(el('span', { class: 'live-tag' }, ['Live · vorläufig']));
+      box.appendChild(title);
+      if (crown) {
+        const total = (crown.total > 0 ? '+' : '') + crown.total.toFixed(2).replace('.', ',') + ' €';
+        box.appendChild(el('div', {}, [
+          crown.final ? '' : 'Stand jetzt: ',
+          el('b', {}, [crown.player]),
+          ' ' + (crown.final ? 'gewinnt' : 'führt') + ' den Spieltag mit ' + total + ' und ' + (crown.final ? 'bekommt' : 'bekäme') + ' die Bonuswette am nächsten Spieltag.'
+        ]));
+        if (!crown.final) box.appendChild(el('div', {}, ['Kann sich noch ändern, bis alle Wetten des Spieltags entschieden sind.']));
+      } else {
+        box.appendChild(el('div', {}, ['Noch keine entschiedene Wette an diesem Spieltag.']));
+      }
+      return box;
+    }
+
+    function renderBeerBox(matchday, beer) {
+      if (!isBeerMatchday(matchday)) return null;
+      const box = el('div', { class: 'beer-box' });
+      const title = el('div', { class: 'beer-title' }, ['Biertaube · Spieltag ' + matchday.nr]);
+      if (beer && !beer.final) title.appendChild(el('span', { class: 'live-tag' }, ['Live · vorläufig']));
+      box.appendChild(title);
+      if (beer) {
+        box.appendChild(el('div', {}, [
+          beer.final ? '' : 'Stand jetzt: ',
+          el('b', {}, [beer.winner.player]),
+          ' (höchste gewonnene Quote ' + fmtQuote(beer.winner.quote) + ') ' + (beer.final ? 'bekommt' : 'würde') + ' ein Bier ' + (beer.final ? 'von ' : 'bekommen von '),
+          el('b', {}, [beer.loser.player]),
+          ' (niedrigste verlorene Quote ' + fmtQuote(beer.loser.quote) + ').'
+        ]));
+        if (!beer.final) {
+          box.appendChild(el('div', {}, ['Kann sich noch ändern, bis alle Wetten des Spieltags entschieden sind.']));
+        }
+      } else {
+        box.appendChild(el('div', {}, ['Noch keine gewonnene und verlorene Wette – die Biertaube ist noch unterwegs.']));
+      }
       return box;
     }
 
@@ -809,10 +933,18 @@
       });
       nav.appendChild(select);
       wrap.appendChild(nav);
-      if (currentMdIndex === liveMatchdayIndex()) wrap.appendChild(renderLiveBar());
 
-      matchday.games.forEach(game => wrap.appendChild(renderGame(game)));
-      wrap.appendChild(renderMatchdaySummary(matchday));
+      const beer = beerTaube(matchday);
+      const crown = matchdayWinner(matchday);
+      const crownGameIdx = crown ? matchday.games.findIndex(g => g.player === crown.player) : -1;
+      matchday.games.forEach((game, index) => {
+        const crownEl = (crown && index === crownGameIdx) ? crownBadgeForPlayer(crown, game.player) : null;
+        wrap.appendChild(renderGame(game, beer, crownEl));
+      });
+      wrap.appendChild(renderMatchdaySummary(matchday, beer, crown));
+      wrap.appendChild(renderCrownBox(matchday, crown));
+      const beerBox = renderBeerBox(matchday, beer);
+      if (beerBox) wrap.appendChild(beerBox);
       return wrap;
     }
 
@@ -834,9 +966,9 @@
         let pillClass = 'result-pending';
         let resLabel = 'Offen';
 
-        if (bet.voided) {
+        if (bet.voided === true) {
           pillClass = 'result-voided';
-          resLabel = 'Annulliert · ' + fmtEuro(profit);
+          resLabel = 'Storniert · 0,00 €';
         } else if (bet.manualResult === 'win') {
           pillClass = 'result-win';
           resLabel = 'Gewonnen · ' + fmtEuro(profit);
@@ -853,148 +985,6 @@
       return wrap;
     }
 
-    const PLAYER_COLORS = {
-      Tino: '#FFB238',
-      Spani: '#3FA35A',
-      Muc: '#4DA3FF',
-      Julian: '#E4572E',
-      Malte: '#B57BFF',
-      Markus: '#2EC4B6',
-      Michi: '#FF6FA5',
-      Thomas: '#C9D26B'
-    };
-    const hiddenPlayers = new Set();
-
-    function svgEl(tag, attrs, text) {
-      const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
-      Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
-      if (text != null) e.textContent = text;
-      return e;
-    }
-
-    function niceStep(range, targetTicks) {
-      const raw = range / targetTicks;
-      const pow = Math.pow(10, Math.floor(Math.log10(raw)));
-      const f = raw / pow;
-      const nf = f <= 1 ? 1 : (f <= 2 ? 2 : (f <= 5 ? 5 : 10));
-      return nf * pow;
-    }
-
-    function fmtAxis(v, step) {
-      const txt = (step < 1 ? v.toFixed(2) : String(Math.round(v))).replace('.', ',');
-      return txt + ' €';
-    }
-
-    function showChartTip(box, tip, target, color, player, mdNr, value) {
-      tip.innerHTML = '';
-      tip.appendChild(el('div', { class: 'tn', style: 'color:' + color }, [player]));
-      tip.appendChild(el('div', { class: 'ts' }, ['nach Spieltag ' + mdNr]));
-      tip.appendChild(el('div', { class: 'tv ' + (value > 0 ? 'pos' : (value < 0 ? 'neg' : 'zero')) }, [fmtEuro(value)]));
-      tip.style.display = 'block';
-      const b = box.getBoundingClientRect();
-      const r = target.getBoundingClientRect();
-      const cx = r.left + r.width / 2 - b.left;
-      const cy = r.top + r.height / 2 - b.top;
-      const tw = tip.offsetWidth, th = tip.offsetHeight;
-      let left = cx - tw / 2;
-      left = Math.max(4, Math.min(left, b.width - tw - 4));
-      let top = cy - th - 14;
-      if (top < 4) top = cy + 14;
-      tip.style.left = left + 'px';
-      tip.style.top = top + 'px';
-    }
-
-    function renderSeasonChart(perMd) {
-      const box = el('div', { class: 'chart-box' });
-      box.appendChild(el('h3', {}, ['Verlauf der Gesamtsumme']));
-      box.appendChild(el('div', { class: 'chart-hint' }, ['Kumulierter Stand je Spieltag (ohne Saisonwetten)' + (liveInfo.liveCount > 0 ? ', laufende Spiele live eingerechnet' : '') + '. Namen unten antippen, um Spieler ein-/auszublenden.']));
-
-      const n = perMd.length;
-      const series = {};
-      BASE_ORDER.forEach(player => {
-        let sum = 0;
-        const pts = [0];
-        perMd.forEach(t => {
-          sum += t[player];
-          pts.push(Math.round(sum * 100) / 100);
-        });
-        series[player] = pts;
-      });
-
-      let visible = BASE_ORDER.filter(p => !hiddenPlayers.has(p));
-      const scaleSet = visible.length ? visible : BASE_ORDER;
-      let min = 0, max = 0;
-      scaleSet.forEach(p => series[p].forEach(v => { if (v < min) min = v; if (v > max) max = v; }));
-      if (max - min < 1) max = min + 1;
-      const step = niceStep(max - min, 5);
-      const yMin = Math.floor(min / step) * step;
-      const yMax = Math.ceil(max / step) * step;
-
-      const W = 720, H = 360, ml = 62, mr = 16, mt = 14, mb = 30;
-      const xAt = i => ml + (n === 0 ? 0 : i * (W - ml - mr) / n);
-      const yAt = v => mt + (yMax - v) * (H - mt - mb) / (yMax - yMin);
-
-      const svg = svgEl('svg', { class: 'chart-svg', viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Verlauf der Gesamtsumme pro Spieltag' });
-
-      for (let v = yMin; v <= yMax + step / 2; v += step) {
-        const y = yAt(v);
-        const isZero = Math.abs(v) < step / 1000;
-        svg.appendChild(svgEl('line', { x1: ml, x2: W - mr, y1: y, y2: y, stroke: isZero ? '#586570' : '#2A343B', 'stroke-width': isZero ? 1.5 : 1 }));
-        svg.appendChild(svgEl('text', { x: ml - 8, y: y + 4, 'text-anchor': 'end', fill: '#8B9AA3', 'font-size': 11, 'font-family': 'Space Mono, monospace' }, fmtAxis(isZero ? 0 : v, step)));
-      }
-
-      const every = Math.max(1, Math.ceil(n / 17));
-      for (let i = 1; i <= n; i++) {
-        if (i % every !== 0 && i !== n && i !== 1) continue;
-        svg.appendChild(svgEl('text', { x: xAt(i), y: H - 9, 'text-anchor': 'middle', fill: '#8B9AA3', 'font-size': 11, 'font-family': 'Space Mono, monospace' }, 'ST ' + state.matchdays[i - 1].nr));
-      }
-
-      const tip = el('div', { class: 'chart-tip' });
-      document.addEventListener('click', () => { tip.style.display = 'none'; });
-
-      visible.forEach(player => {
-        const color = PLAYER_COLORS[player] || '#EEF1F0';
-        const pts = series[player];
-        const path = pts.map((v, i) => (i === 0 ? 'M' : 'L') + xAt(i).toFixed(1) + ' ' + yAt(v).toFixed(1)).join(' ');
-        svg.appendChild(svgEl('path', { d: path, fill: 'none', stroke: color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-        pts.forEach((v, i) => {
-          if (i === 0) return;
-          const cx = xAt(i), cy = yAt(v);
-          svg.appendChild(svgEl('circle', { cx, cy, r: i === n ? 4.5 : 3, fill: color, stroke: '#151B1F', 'stroke-width': 1.5, 'pointer-events': 'none' }));
-          const hit = svgEl('circle', { cx, cy, r: 11, fill: 'transparent', style: 'cursor:pointer;' });
-          const show = () => showChartTip(box, tip, hit, color, player, state.matchdays[i - 1].nr, v);
-          hit.addEventListener('pointerenter', show);
-          hit.addEventListener('pointermove', show);
-          hit.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
-          hit.addEventListener('click', (ev) => { ev.stopPropagation(); show(); });
-          svg.appendChild(hit);
-        });
-      });
-
-      box.appendChild(svg);
-      box.appendChild(tip);
-
-      const legend = el('div', { class: 'chart-legend' });
-      BASE_ORDER.slice().sort((a, b) => series[b][n] - series[a][n]).forEach(player => {
-        const off = hiddenPlayers.has(player);
-        legend.appendChild(el('button', {
-          class: 'legend-item' + (off ? ' off' : ''),
-          onclick: () => {
-            if (hiddenPlayers.has(player)) hiddenPlayers.delete(player); else hiddenPlayers.add(player);
-            const y = window.scrollY;
-            render();
-            window.scrollTo(0, y);
-          }
-        }, [
-          el('span', { class: 'dot', style: 'background:' + (PLAYER_COLORS[player] || '#EEF1F0') }),
-          el('span', {}, [player]),
-          el('span', { class: 'lv' }, [fmtEuro(series[player][n])])
-        ]));
-      });
-      box.appendChild(legend);
-      return box;
-    }
-
     function renderSeasonView() {
       const wrap = el('div', {});
       if (!state.matchdays.length) {
@@ -1004,7 +994,8 @@
 
       const { totals, perMd, sb } = seasonTotals();
       const ranked = BASE_ORDER.slice().sort((a, b) => totals[b] - totals[a]);
-      wrap.appendChild(renderSeasonChart(perMd));
+      const beers = beerStats();
+      const crowns = crownStats();
       const tableWrap = el('div', { class: 'table-wrap' });
       const table = el('table', { class: 'season' });
 
@@ -1016,7 +1007,11 @@
 
       const tbody = el('tbody', {});
       ranked.forEach(player => {
-        const row = el('tr', {}, [el('td', { class: 'player-name' }, [player])]);
+        const nameKids = [player];
+        if (crowns[player] > 0) nameKids.push(beerBadge('crown', { count: crowns[player] }));
+        if (beers.received[player] > 0) nameKids.push(beerBadge('got', { count: beers.received[player] }));
+        if (beers.sent[player] > 0) nameKids.push(beerBadge('sent', { count: beers.sent[player] }));
+        const row = el('tr', {}, [el('td', { class: 'player-name' }, [el('div', { class: 'name-row' }, nameKids)])]);
         perMd.forEach(mdTotals => {
           const value = mdTotals[player];
           const cls = value > 0 ? 'pos' : (value < 0 ? 'neg' : 'zero');
@@ -1036,167 +1031,8 @@
       table.appendChild(tbody);
       tableWrap.appendChild(table);
       wrap.appendChild(tableWrap);
+
       return wrap;
-    }
-
-    // ---------- Live-Ergebnisse (OpenLigaDB) ----------
-    const LIVE_WINDOW_MS = 3 * 60 * 60 * 1000;
-    let liveInfo = { updated: null, liveCount: 0, error: '' };
-    let liveTimer = null;
-    let liveBusy = false;
-    let liveSig = '';
-
-    function normalizeTeam(str) {
-      if (!str) return '';
-      const stripWords = ['1', 'fc', 'sv', 'sc', 'tsg', 'vfb', 'vfl', 'fsv', 'borussia', 'sg', 'spvgg', '04', '05', '07', '1899', 'ev'];
-      const norm = str.toLowerCase().replace(/[.,]/g, ' ');
-      return norm.split(/\s+/).filter(w => w && !stripWords.includes(w)).join(' ').trim();
-    }
-
-    function teamsMatch(a, b) {
-      const na = normalizeTeam(a), nb = normalizeTeam(b);
-      if (!na || !nb) return false;
-      return na === nb || na.includes(nb) || nb.includes(na);
-    }
-
-    function liveMatchdayIndex() {
-      const i = state ? state.matchdays.length - 1 : -1;
-      return (i >= 0 && !state.matchdays[i].closed) ? i : -1;
-    }
-
-    function parseApiMatch(m) {
-      const now = Date.now();
-      let kick = NaN;
-      if (m.matchDateTimeUTC) {
-        const t = String(m.matchDateTimeUTC);
-        kick = Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(t) ? t : t + 'Z');
-      }
-      const goals = Array.isArray(m.goals) ? m.goals : [];
-      const results = Array.isArray(m.matchResults) ? m.matchResults : [];
-      const finished = m.matchIsFinished === true;
-      const started = finished || (!isNaN(kick) && now >= kick);
-      if (!started) return { kick, started: false };
-
-      const age = isNaN(kick) ? 0 : now - kick;
-      const status = (finished || age > LIVE_WINDOW_MS) ? 'finished' : 'live';
-
-      let h = 0, a = 0;
-      const fin = results.find(r => r.resultTypeID === 2);
-      if (finished && fin) {
-        h = fin.pointsTeam1; a = fin.pointsTeam2;
-      } else if (goals.length) {
-        const best = goals.reduce((x, g) => (g.scoreTeam1 + g.scoreTeam2 > x.scoreTeam1 + x.scoreTeam2) ? g : x);
-        h = best.scoreTeam1; a = best.scoreTeam2;
-      } else if (finished && results.length) {
-        const last = results[results.length - 1];
-        h = last.pointsTeam1; a = last.pointsTeam2;
-      }
-
-      let hh = null, ha = null;
-      const ht = results.find(r => r.resultTypeID === 1);
-      if (ht) {
-        hh = ht.pointsTeam1; ha = ht.pointsTeam2;
-      } else if (finished || age >= 55 * 60000) {
-        hh = 0; ha = 0;
-        goals.forEach(g => {
-          if (g.matchMinute != null && g.matchMinute <= 45 && g.scoreTeam1 + g.scoreTeam2 > hh + ha) {
-            hh = g.scoreTeam1; ha = g.scoreTeam2;
-          }
-        });
-      }
-      return { kick, started: true, status, home: h, away: a, htHome: hh, htAway: ha };
-    }
-
-    function liveStatusText() {
-      const time = t => t.toLocaleTimeString('de-DE');
-      if (liveInfo.error) return '⚠ Live-Daten nicht erreichbar (' + liveInfo.error + ')' + (liveInfo.updated ? ' · letzter Stand ' + time(liveInfo.updated) : '');
-      if (!liveInfo.updated) return 'Lade Live-Ergebnisse…';
-      return (liveInfo.liveCount > 0
-        ? '● ' + liveInfo.liveCount + (liveInfo.liveCount === 1 ? ' Spiel läuft' : ' Spiele laufen') + ' – Stand wird live berechnet'
-        : 'Keine laufenden Spiele') + ' · aktualisiert ' + time(liveInfo.updated);
-    }
-
-    function renderLiveBar() {
-      const bar = el('div', { class: 'live-bar' });
-      const span = el('span', { id: 'live-status-text', class: liveInfo.error ? 'live-err' : (liveInfo.liveCount > 0 ? 'live-on' : '') }, [liveStatusText()]);
-      bar.appendChild(span);
-      bar.appendChild(el('button', { onclick: () => pollLive() }, ['↻ Jetzt aktualisieren']));
-      return bar;
-    }
-
-    function updateLiveBar() {
-      const span = document.getElementById('live-status-text');
-      if (!span) return;
-      span.textContent = liveStatusText();
-      span.className = liveInfo.error ? 'live-err' : (liveInfo.liveCount > 0 ? 'live-on' : '');
-    }
-
-    async function pollLive() {
-      const idx = liveMatchdayIndex();
-      if (idx < 0 || liveBusy) return;
-      liveBusy = true;
-      const md = state.matchdays[idx];
-      try {
-        const url = 'https://api.openligadb.de/getmatchdata/bl1/' + (state.seasonYear || 2026) + '/' + md.nr;
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (!Array.isArray(data) || !data.length) throw new Error('keine Daten');
-
-        let matched = 0, liveCount = 0;
-        data.forEach(m => {
-          const homeApi = m.team1 && m.team1.teamName;
-          const awayApi = m.team2 && m.team2.teamName;
-          if (!homeApi || !awayApi) return;
-          const g = md.games.find(gm => teamsMatch(gm.home, homeApi) && teamsMatch(gm.away, awayApi));
-          if (!g) return;
-          matched++;
-          const p = parseApiMatch(m);
-          g.kickoff = p.kick;
-          if (!p.started) { g.liveState = null; return; }
-          g.score = g.score || {};
-          g.score.home = p.home;
-          g.score.away = p.away;
-          if (p.htHome != null) { g.score.htHome = p.htHome; g.score.htAway = p.htAway; }
-          g.liveState = p.status === 'live' ? 'live' : null;
-          if (g.liveState === 'live') liveCount++;
-        });
-        if (!matched) throw new Error('keine passenden Paarungen');
-
-        liveInfo = { updated: new Date(), liveCount, error: '' };
-        const sig = JSON.stringify(md.games.map(g => [g.score, g.liveState]));
-        if (sig !== liveSig) {
-          liveSig = sig;
-          const y = window.scrollY;
-          render();
-          window.scrollTo(0, y);
-        } else {
-          updateLiveBar();
-        }
-      } catch (err) {
-        console.warn('Live-Abruf fehlgeschlagen:', err);
-        liveInfo.error = err.message || String(err);
-        updateLiveBar();
-      } finally {
-        liveBusy = false;
-        scheduleLive();
-      }
-    }
-
-    function scheduleLive() {
-      clearTimeout(liveTimer);
-      const idx = liveMatchdayIndex();
-      if (idx < 0) return;
-      const now = Date.now();
-      let delay = 5 * 60 * 1000;
-      if (liveInfo.liveCount > 0) delay = 30 * 1000;
-      else if (state.matchdays[idx].games.some(g => g.kickoff && g.kickoff > now && g.kickoff - now < 10 * 60000)) delay = 60 * 1000;
-      liveTimer = setTimeout(pollLive, delay);
-    }
-
-    function startLive() {
-      pollLive();
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) pollLive(); });
     }
 
     function render() {
@@ -1224,7 +1060,6 @@
         state = data;
         currentMdIndex = Math.max(0, state.matchdays.length - 1);
         render();
-        startLive();
       } catch (error) {
         console.error('Viewer konnte nicht geladen werden:', error);
         app.innerHTML = '';
