@@ -1954,9 +1954,231 @@
           "home": "Bayern München",
           "away": "1. FC Köln",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "hc",
+            "selection": "Heim",
+            "quote": "1.5",
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": "-2",
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "1",
+            "away": "1",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 2,
+          "player": "Tino",
+          "home": "Bayer 04 Leverkusen",
+          "away": "SC Paderborn 07",
+          "bet": {
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": 1.3,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "4",
+            "away": "0",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 3,
+          "player": "Spani",
+          "home": "Eintracht Frankfurt",
+          "away": "TSG Hoffenheim",
+          "bet": {
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": 2.45,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "1",
+            "away": "0",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 4,
+          "player": "Muc",
+          "home": "1. FC Union Berlin",
+          "away": "RB Leipzig",
+          "bet": {
+            "type": "1x2",
+            "selection": "Auswärts",
+            "quote": 1.45,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "1",
+            "away": "5",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 5,
+          "player": "Julian",
+          "home": "Borussia Mönchengladbach",
+          "away": "Borussia Dortmund",
+          "bet": {
+            "type": "hc",
+            "selection": "Heim",
+            "quote": 2.2,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": 1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "0",
+            "away": "1",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 6,
+          "player": "Malte",
+          "home": "SV Elversberg",
+          "away": "SC Freiburg",
+          "bet": {
+            "type": "1x2",
+            "selection": "Auswärts",
+            "quote": 1.97,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "0",
+            "away": "1",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 7,
+          "player": "Markus",
+          "home": "FC Schalke 04",
+          "away": "VfB Stuttgart",
+          "bet": {
+            "type": "1x2",
+            "selection": "Auswärts",
+            "quote": 1.8,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "0",
+            "away": "0",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 8,
+          "player": "Michi",
+          "home": "FC Augsburg",
+          "away": "1. FSV Mainz 05",
+          "bet": {
+            "type": "1x2",
+            "selection": "Unentschieden",
+            "quote": 3.9,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "3",
+            "away": "1",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 9,
+          "player": "Thomas",
+          "home": "Werder Bremen",
+          "away": "Hamburger SV",
+          "bet": {
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": 1.57,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "4",
+            "away": "0",
+            "htHome": null,
+            "htAway": null
+          }
+        }
+      ],
+      "closed": true
+    },
+    {
+      "nr": 11,
+      "games": [
+        {
+          "rank": 1,
+          "player": "Spani",
+          "home": "Werder Bremen",
+          "away": "Borussia Mönchengladbach",
+          "bet": {
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": 1.62,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -1975,12 +2197,12 @@
         {
           "rank": 2,
           "player": "Tino",
-          "home": "Bayer 04 Leverkusen",
-          "away": "SC Paderborn 07",
+          "home": "1. FSV Mainz 05",
+          "away": "1. FC Union Berlin",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": 1.45,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -1999,16 +2221,16 @@
         {
           "rank": 3,
           "player": "Spani",
-          "home": "Eintracht Frankfurt",
-          "away": "TSG Hoffenheim",
+          "home": "Hamburger SV",
+          "away": "Bayern München",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "wuo",
+            "selection": "Auswärts",
+            "quote": 1.45,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
-            "ouSelection": "",
+            "ouSelection": "Über",
             "freitext": "",
             "manualResult": null,
             "voided": false
@@ -2023,12 +2245,12 @@
         {
           "rank": 4,
           "player": "Muc",
-          "home": "1. FC Union Berlin",
-          "away": "RB Leipzig",
+          "home": "1. FC Köln",
+          "away": "SV Elversberg",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "1x2",
+            "selection": "Unentschieden",
+            "quote": 3.7,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -2047,12 +2269,12 @@
         {
           "rank": 5,
           "player": "Julian",
-          "home": "Borussia Mönchengladbach",
-          "away": "Borussia Dortmund",
+          "home": "SC Paderborn 07",
+          "away": "FC Schalke 04",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "ou",
+            "selection": "Über",
+            "quote": 1.72,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -2071,12 +2293,12 @@
         {
           "rank": 6,
           "player": "Malte",
-          "home": "SV Elversberg",
-          "away": "SC Freiburg",
+          "home": "VfB Stuttgart",
+          "away": "Eintracht Frankfurt",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "1x2",
+            "selection": "Unentschieden",
+            "quote": 4.5,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -2095,13 +2317,13 @@
         {
           "rank": 7,
           "player": "Markus",
-          "home": "FC Schalke 04",
-          "away": "VfB Stuttgart",
+          "home": "SC Freiburg",
+          "away": "RB Leipzig",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
-            "line": 2.5,
+            "type": "ou",
+            "selection": "Über",
+            "quote": 2.05,
+            "line": 3.5,
             "hcTeam": "Heim",
             "hcValue": -1,
             "ouSelection": "",
@@ -2119,12 +2341,12 @@
         {
           "rank": 8,
           "player": "Michi",
-          "home": "FC Augsburg",
-          "away": "1. FSV Mainz 05",
+          "home": "TSG Hoffenheim",
+          "away": "FC Augsburg",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "dc",
+            "selection": "X2",
+            "quote": 2.05,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
@@ -2143,12 +2365,12 @@
         {
           "rank": 9,
           "player": "Thomas",
-          "home": "Werder Bremen",
-          "away": "Hamburger SV",
+          "home": "Borussia Dortmund",
+          "away": "Bayer 04 Leverkusen",
           "bet": {
-            "type": "",
-            "selection": "",
-            "quote": null,
+            "type": "1x2",
+            "selection": "Auswärts",
+            "quote": 3.1,
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
