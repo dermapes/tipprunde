@@ -1777,30 +1777,6 @@
         {
           "rank": 3,
           "player": "Spani",
-          "home": "1. FSV Mainz 05",
-          "away": "Bayern München",
-          "bet": {
-            "type": "dc",
-            "selection": "1X",
-            "quote": 3.8,
-            "line": 2.5,
-            "hcTeam": "Heim",
-            "hcValue": -1,
-            "ouSelection": "",
-            "freitext": "",
-            "manualResult": null,
-            "voided": false
-          },
-          "score": {
-            "home": "1",
-            "away": "2",
-            "htHome": null,
-            "htAway": null
-          }
-        },
-        {
-          "rank": 4,
-          "player": "Muc",
           "home": "RB Leipzig",
           "away": "FC Augsburg",
           "bet": {
@@ -1817,6 +1793,30 @@
           },
           "score": {
             "home": "5",
+            "away": "2",
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 4,
+          "player": "Muc",
+          "home": "1. FSV Mainz 05",
+          "away": "Bayern München",
+          "bet": {
+            "type": "dc",
+            "selection": "1X",
+            "quote": 3.8,
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": "1",
             "away": "2",
             "htHome": null,
             "htAway": null
