@@ -2443,6 +2443,30 @@
         {
           "rank": 3,
           "player": "Spani",
+          "home": "Bayer 04 Leverkusen",
+          "away": "Borussia Mönchengladbach",
+          "bet": {
+            "type": "1x2",
+            "selection": "Heim",
+            "quote": "1.27",
+            "line": 2.5,
+            "hcTeam": "Heim",
+            "hcValue": -1,
+            "ouSelection": "",
+            "freitext": "",
+            "manualResult": null,
+            "voided": false
+          },
+          "score": {
+            "home": null,
+            "away": null,
+            "htHome": null,
+            "htAway": null
+          }
+        },
+        {
+          "rank": 4,
+          "player": "Muc",
           "home": "SC Freiburg",
           "away": "TSG Hoffenheim",
           "bet": {
@@ -2465,8 +2489,8 @@
           }
         },
         {
-          "rank": 4,
-          "player": "Muc",
+          "rank": 5,
+          "player": "Julian",
           "home": "FC Augsburg",
           "away": "1. FC Köln",
           "bet": {
@@ -2489,38 +2513,14 @@
           }
         },
         {
-          "rank": 5,
-          "player": "Julian",
+          "rank": 6,
+          "player": "Malte",
           "home": "1. FC Union Berlin",
           "away": "Hamburger SV",
           "bet": {
             "type": "1x2",
             "selection": "Unentschieden",
             "quote": "3.4",
-            "line": 2.5,
-            "hcTeam": "Heim",
-            "hcValue": -1,
-            "ouSelection": "",
-            "freitext": "",
-            "manualResult": null,
-            "voided": false
-          },
-          "score": {
-            "home": null,
-            "away": null,
-            "htHome": null,
-            "htAway": null
-          }
-        },
-        {
-          "rank": 6,
-          "player": "Malte",
-          "home": "Bayer 04 Leverkusen",
-          "away": "Borussia Mönchengladbach",
-          "bet": {
-            "type": "1x2",
-            "selection": "Heim",
-            "quote": "1.27",
             "line": 2.5,
             "hcTeam": "Heim",
             "hcValue": -1,
