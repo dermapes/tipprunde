@@ -2406,7 +2406,7 @@
             "hcValue": -1,
             "ouSelection": "",
             "freitext": "Ergebnis 2:0",
-            "manualResult": null,
+            "manualResult": "loss",
             "voided": false
           },
           "score": {
@@ -2430,7 +2430,7 @@
             "hcValue": -1,
             "ouSelection": "",
             "freitext": "Ergebnis 4:1",
-            "manualResult": null,
+            "manualResult": "loss",
             "voided": false
           },
           "score": {
